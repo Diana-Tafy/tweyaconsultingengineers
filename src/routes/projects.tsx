@@ -1,0 +1,32 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { CtaBanner } from "@/components/CtaBanner";
+import { PageBanner } from "@/components/PageBanner";
+import { ProjectGallery } from "@/components/projects/ProjectGallery";
+import { Reveal } from "@/components/Reveal";
+import { SectionHeading } from "@/components/SectionHeading";
+import { images } from "@/data/site";
+import { seo } from "@/lib/seo";
+
+export const Route = createFileRoute("/projects")({
+  head: () => seo({
+    title: "Projects | Tweya Consulting Engineers",
+    description: "Explore a filterable demo gallery of civil, electrical, structural, transport and mechanical engineering case studies.",
+    image: images.structural,
+  }),
+  component: ProjectsPage,
+});
+
+function ProjectsPage() {
+  return (
+    <>
+      <PageBanner title="Projects" eyebrow="Our work" image={images.structural} imageAlt="Modern engineered building" />
+      <section className="section-space">
+        <div className="container-wide">
+          <Reveal><SectionHeading eyebrow="Project gallery" title="Explore the disciplines in action." description="Every item is clearly marked as a demo case study. Replace them with Tweya’s approved projects, photography and outcomes before launch." /></Reveal>
+          <div className="mt-10"><ProjectGallery /></div>
+        </div>
+      </section>
+      <CtaBanner title="Your project could be our next collaboration." />
+    </>
+  );
+}

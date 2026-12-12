@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Use TanStack Start file routes for each public page and keep the shared announcement, navigation, footer and floating contact action in `src/routes/__root.tsx` so every page stays consistent.
+- Keep replaceable demo content in `src/data/site.ts`; page components present that content rather than duplicating business data.
+- Demo enquiry, application and newsletter forms prepare an email to Tweya in the visitor's mail client; do not imply that a message was sent or stored without a connected backend.
