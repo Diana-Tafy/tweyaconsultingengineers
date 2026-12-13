@@ -17,6 +17,11 @@
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-action: var(--action);
+  --color-action-foreground: var(--action-foreground);
+  --color-action-hover: var(--action-hover);
+  --color-whatsapp: var(--whatsapp);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -49,34 +54,57 @@
 
 :root {
   --radius: 0.75rem;
+  /* Exact Tweya brand colours, expressed in OKLCH. */
+  --brand-blue: oklch(0.3868797994 0.2362323541 265.2731850936);
+  --brand-blue-hover: oklch(0.3383498977 0.2078337727 265.4951332731);
+  --brand-navy: oklch(0.1881414166 0.0888962786 270.4597068096);
+  --brand-electric: oklch(0.4283759121 0.2958393819 264.0648200897);
+  --brand-highlight: oklch(0.764130678 0.119749324 266.3048100647);
+  --brand-charcoal: oklch(0.4347241359 0.0114411933 292.4816139549);
+  --brand-light: oklch(0.9727610348 0.0057442204 264.5325063817);
   --background: oklch(1 0 0);
-  --foreground: oklch(0.21 0.055 267);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.055 267);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.055 267);
-  --primary: oklch(0.36 0.2 272);
-  --primary-foreground: oklch(0.99 0.002 255);
-  --secondary: oklch(0.96 0.009 260);
-  --secondary-foreground: oklch(0.29 0.14 271);
-  --muted: oklch(0.97 0.006 255);
-  --muted-foreground: oklch(0.52 0.025 263);
-  --accent: oklch(0.75 0.16 62);
-  --accent-foreground: oklch(0.2 0.045 267);
-  --accent-soft: oklch(0.96 0.035 75);
-  --accent-strong: oklch(0.5 0.13 56);
+  --foreground: var(--brand-charcoal);
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --primary: var(--brand-blue);
+  --primary-hover: var(--brand-blue-hover);
+  --primary-foreground: var(--background);
+  --secondary: var(--brand-light);
+  --secondary-foreground: var(--brand-charcoal);
+  --muted: var(--brand-light);
+  --muted-foreground: var(--brand-charcoal);
+  --accent: var(--brand-electric);
+  --accent-foreground: var(--background);
+  --accent-soft: oklch(0.9550120469 0.0211714869 268.4333542816);
+  --accent-strong: var(--brand-blue);
+  --action: var(--brand-blue);
+  --action-foreground: var(--background);
+  --action-hover: var(--brand-blue-hover);
   --destructive: oklch(0.56 0.22 27);
-  --destructive-foreground: oklch(0.99 0.002 255);
-  --border: oklch(0.91 0.012 260);
-  --input: oklch(0.87 0.016 260);
-  --ring: oklch(0.75 0.16 62);
-  --navy: oklch(0.19 0.065 267);
-  --navy-soft: oklch(0.25 0.075 267);
-  --on-dark: oklch(0.99 0.002 255);
-  --on-dark-muted: oklch(0.82 0.025 260);
-  --surface-cool: oklch(0.97 0.006 255);
+  --destructive-foreground: var(--background);
+  --border: oklch(0.9088549961 0.0146455223 264.4943559363);
+  --input: oklch(0.8514580745 0.0188139765 269.0626583405);
+  --ring: var(--brand-electric);
+  --navy: var(--brand-navy);
+  --navy-soft: color-mix(in oklab, var(--brand-navy) 90%, var(--brand-blue));
+  --on-dark: var(--background);
+  --on-dark-muted: oklch(0.9230598793 0.0367079256 270.4676870416);
+  --surface-cool: var(--brand-light);
+  --whatsapp: oklch(0.7609526185 0.2014604444 149.7402969335);
   --success: oklch(0.48 0.13 155);
   --success-soft: oklch(0.95 0.04 155);
+}
+
+/* Dark surfaces share readable highlights and white call-to-action buttons. */
+:where(.theme-dark, .bg-navy, .bg-primary, [class*="bg-navy-soft/"]) {
+  --accent: var(--brand-highlight);
+  --accent-foreground: var(--brand-navy);
+  --ring: var(--brand-highlight);
+  --action: var(--background);
+  --action-foreground: var(--brand-blue);
+  --action-hover: var(--brand-light);
 }
 
 @layer base {
@@ -152,9 +180,8 @@
   background:
     linear-gradient(
       90deg,
-      color-mix(in oklab, var(--navy) 97%, transparent) 0%,
-      color-mix(in oklab, var(--navy) 88%, transparent) 46%,
-      color-mix(in oklab, var(--primary) 48%, transparent) 100%
+      color-mix(in srgb, var(--navy) 80%, transparent) 0%,
+      color-mix(in srgb, var(--primary) 70%, transparent) 100%
     ),
     linear-gradient(0deg, color-mix(in oklab, var(--navy) 72%, transparent), transparent 65%);
 }

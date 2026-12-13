@@ -163,7 +163,7 @@ function RootComponent() {
         href={`${contact.whatsapp}?text=${encodeURIComponent("Hello Tweya Consulting Engineers, I would like to discuss a project.")}`}
         target="_blank"
         rel="noreferrer"
-        className="fixed bottom-5 right-5 z-40 flex h-14 items-center gap-2 rounded-full bg-accent px-5 font-semibold text-accent-foreground shadow-lift transition-transform hover:-translate-y-1 sm:bottom-7 sm:right-7"
+        className="fixed bottom-5 right-5 z-40 flex h-14 items-center gap-2 rounded-full bg-whatsapp px-5 font-semibold text-navy shadow-lift transition-transform hover:-translate-y-1 sm:bottom-7 sm:right-7"
         aria-label="Chat with Tweya on WhatsApp"
       >
         <MessageCircle className="h-5 w-5" />

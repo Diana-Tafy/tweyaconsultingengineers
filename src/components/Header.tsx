@@ -54,7 +54,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 -mb-24 h-24 transition-all duration-300",
+        "theme-dark sticky top-0 z-40 -mb-24 h-24 transition-all duration-300",
         solid ? "bg-navy shadow-card" : "bg-transparent",
       )}
     >
@@ -66,7 +66,9 @@ export function Header() {
               key={item.to}
               to={item.to}
               activeOptions={{ exact: item.to === "/" }}
-              activeProps={{ className: "text-accent" }}
+              activeProps={{
+                className: "text-accent underline decoration-accent underline-offset-8",
+              }}
               inactiveProps={{ className: "text-on-dark-muted hover:text-on-dark" }}
               className="text-[13px] font-semibold transition-colors"
             >
@@ -104,8 +106,11 @@ export function Header() {
                 key={item.to}
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
-                activeProps={{ className: "text-accent" }}
-                className="border-b border-on-dark/10 py-3.5 text-sm font-semibold text-on-dark"
+                activeProps={{
+                  className: "text-accent underline decoration-accent underline-offset-8",
+                }}
+                inactiveProps={{ className: "text-on-dark" }}
+                className="border-b border-on-dark/10 py-3.5 text-sm font-semibold"
               >
                 {item.label}
               </Link>
