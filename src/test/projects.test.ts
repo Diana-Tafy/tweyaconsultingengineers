@@ -13,10 +13,13 @@ describe("Project gallery filters", () => {
     expect(result.every((project) => project.category === "civil")).toBe(true);
   });
 
-  it.each(services.map((service) => service.id))("returns only %s projects for the %s filter", (category) => {
-    const result = filterProjects(category);
-    expect(result.length).toBeGreaterThan(0);
-    expect(result.every((project) => project.category === category)).toBe(true);
-    expect(result).toEqual(projects.filter((project) => project.category === category));
-  });
+  it.each(services.map((service) => ({ category: service.id })))(
+    "returns only $category projects",
+    ({ category }) => {
+      const result = filterProjects(category);
+      expect(result.length).toBeGreaterThan(0);
+      expect(result.every((project) => project.category === category)).toBe(true);
+      expect(result).toEqual(projects.filter((project) => project.category === category));
+    },
+  );
 });

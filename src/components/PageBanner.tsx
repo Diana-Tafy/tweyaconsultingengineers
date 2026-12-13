@@ -18,7 +18,10 @@ export function PageBanner({
       <div className="hero-overlay absolute inset-0" aria-hidden="true" />
       <div className="blueprint-grid absolute inset-0" aria-hidden="true" />
       <div className="container-wide relative">
-        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-on-dark-muted">
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-6 flex items-center gap-2 text-sm text-on-dark-muted"
+        >
           <Link to="/" className="transition-colors hover:text-accent">
             Home
           </Link>

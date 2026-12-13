@@ -14,11 +14,13 @@ import {
 } from "@/components/home/HomeSections";
 
 export const Route = createFileRoute("/")({
-  head: () => seo({
-    title: "Tweya Consulting Engineers | Engineering Namibia’s Future",
-    description: "Your trusted Windhoek partner for civil, electrical, structural, transport and mechanical engineering design and project support.",
-    image: images.hero,
-  }),
+  head: () =>
+    seo({
+      title: "Tweya Consulting Engineers | Engineering Namibia’s Future",
+      description:
+        "Your trusted Windhoek partner for civil, electrical, structural, transport and mechanical engineering design and project support.",
+      image: images.hero,
+    }),
   component: HomePage,
 });
 
@@ -47,19 +49,27 @@ function HomePage() {
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Button asChild variant="accent" size="lg">
-                <Link to="/contact">Get a free consultation <ArrowRight /></Link>
+                <Link to="/contact">
+                  Get a free consultation <ArrowRight />
+                </Link>
               </Button>
               <Button asChild variant="outline-dark" size="lg">
                 <Link to="/projects">View our projects</Link>
               </Button>
             </div>
             <div className="mt-12 flex flex-wrap gap-x-6 gap-y-3 border-t border-on-dark/15 pt-6 text-xs font-semibold uppercase tracking-[0.12em] text-on-dark-muted">
-              <span>Civil</span><span>Electrical</span><span>Structural</span><span>Transport</span><span>Mechanical</span>
+              <span>Civil</span>
+              <span>Electrical</span>
+              <span>Structural</span>
+              <span>Transport</span>
+              <span>Mechanical</span>
             </div>
           </div>
         </div>
         <div className="absolute bottom-32 right-8 hidden border-l-2 border-accent pl-4 text-xs leading-6 text-on-dark-muted xl:block">
-          <p className="font-semibold uppercase tracking-[0.18em] text-on-dark">Based in Windhoek</p>
+          <p className="font-semibold uppercase tracking-[0.18em] text-on-dark">
+            Based in Windhoek
+          </p>
           <p>22.5609° S · 17.0658° E</p>
         </div>
       </section>

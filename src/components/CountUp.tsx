@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 
-export function CountUp({ end, prefix = "", suffix = "" }: { end: number; prefix?: string; suffix?: string }) {
+export function CountUp({
+  end,
+  prefix = "",
+  suffix = "",
+}: {
+  end: number;
+  prefix?: string;
+  suffix?: string;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const [value, setValue] = useState(0);
 
@@ -30,5 +38,11 @@ export function CountUp({ end, prefix = "", suffix = "" }: { end: number; prefix
     };
   }, [end]);
 
-  return <span ref={ref}>{prefix}{value}{suffix}</span>;
+  return (
+    <span ref={ref}>
+      {prefix}
+      {value}
+      {suffix}
+    </span>
+  );
 }

@@ -29,19 +29,44 @@ export function ApplicationForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="text-sm font-semibold">
           Full name
-          <input className="form-field" name="name" autoComplete="name" required placeholder="Your full name" />
+          <input
+            className="form-field"
+            name="name"
+            autoComplete="name"
+            required
+            placeholder="Your full name"
+          />
         </label>
         <label className="text-sm font-semibold">
           Email
-          <input className="form-field" name="email" type="email" autoComplete="email" required placeholder="you@email.com" />
+          <input
+            className="form-field"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            placeholder="you@email.com"
+          />
         </label>
         <label className="text-sm font-semibold">
           Phone
-          <input className="form-field" name="phone" type="tel" autoComplete="tel" required placeholder="+264 ..." />
+          <input
+            className="form-field"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            required
+            placeholder="+264 ..."
+          />
         </label>
         <label className="text-sm font-semibold">
           Position
-          <select className="form-field" name="position" required defaultValue="General application">
+          <select
+            className="form-field"
+            name="position"
+            required
+            defaultValue="General application"
+          >
             <option value="General application">General application</option>
             {vacancies.map((vacancy) => (
               <option key={vacancy.id} value={`${vacancy.title} (demo listing)`}>
@@ -70,7 +95,10 @@ export function ApplicationForm() {
         </p>
       </div>
       {prepared && (
-        <p role="status" className="mt-5 flex items-start gap-2 rounded-lg bg-success-soft p-3 text-sm text-success">
+        <p
+          role="status"
+          className="mt-5 flex items-start gap-2 rounded-lg bg-success-soft p-3 text-sm text-success"
+        >
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
           Your application email is ready. Attach your CV and send it to complete your application.
         </p>

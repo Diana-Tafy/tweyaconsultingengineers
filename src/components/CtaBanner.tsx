@@ -19,7 +19,9 @@ export function CtaBanner({
             <div className="blueprint-grid absolute inset-0" aria-hidden="true" />
             <div className="relative grid items-center gap-9 lg:grid-cols-[1fr_auto]">
               <div className="max-w-2xl">
-                <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-accent">Start a conversation</p>
+                <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-accent">
+                  Start a conversation
+                </p>
                 <h2 className="font-display text-3xl font-bold leading-tight tracking-[-0.035em] text-primary-foreground sm:text-4xl">
                   {title}
                 </h2>
@@ -27,10 +29,14 @@ export function CtaBanner({
               </div>
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
                 <Button asChild variant="accent" size="lg">
-                  <Link to="/contact">Request a quote <ArrowRight /></Link>
+                  <Link to="/contact">
+                    Request a quote <ArrowRight />
+                  </Link>
                 </Button>
                 <Button asChild variant="outline-dark" size="lg">
-                  <a href={contact.phoneHref}><Phone /> {contact.phone}</a>
+                  <a href={contact.phoneHref}>
+                    <Phone /> {contact.phone}
+                  </a>
                 </Button>
               </div>
             </div>

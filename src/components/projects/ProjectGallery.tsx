@@ -36,7 +36,10 @@ export function ProjectGallery() {
           </Button>
         ))}
       </div>
-      <p className="mt-5 text-sm text-muted-foreground" aria-live="polite">Showing {visibleProjects.length} demo {visibleProjects.length === 1 ? "project" : "projects"}</p>
+      <p className="mt-5 text-sm text-muted-foreground" aria-live="polite">
+        Showing {visibleProjects.length} demo{" "}
+        {visibleProjects.length === 1 ? "project" : "projects"}
+      </p>
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {visibleProjects.map((project, index) => (
           <Reveal key={project.id} delay={(index % 3) * 70}>
@@ -47,39 +50,86 @@ export function ProjectGallery() {
               aria-label={`View details for ${project.title}`}
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-navy">
-                <img src={project.image} alt={project.imageAlt} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
                 <div className="absolute inset-0 bg-navy/20 transition-colors group-hover:bg-navy/45" />
-                <span className="absolute right-4 top-4 grid h-11 w-11 translate-y-2 place-items-center rounded-full bg-accent text-accent-foreground opacity-0 transition-all group-hover:translate-y-0 group-hover:opacity-100"><ArrowUpRight /></span>
-                <span className="absolute bottom-4 left-4"><DemoBadge /></span>
+                <span className="absolute right-4 top-4 grid h-11 w-11 translate-y-2 place-items-center rounded-full bg-accent text-accent-foreground opacity-0 transition-all group-hover:translate-y-0 group-hover:opacity-100">
+                  <ArrowUpRight />
+                </span>
+                <span className="absolute bottom-4 left-4">
+                  <DemoBadge />
+                </span>
               </div>
               <div className="p-6">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">{project.discipline}</p>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
+                  {project.discipline}
+                </p>
                 <h2 className="mt-3 font-display text-xl font-bold capitalize">{project.title}</h2>
-                <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground"><MapPin className="h-4 w-4 text-accent" />{project.location}</p>
+                <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+                  <MapPin className="h-4 w-4 text-accent" />
+                  {project.location}
+                </p>
               </div>
             </button>
           </Reveal>
         ))}
       </div>
-      <Dialog open={selected !== null} onOpenChange={(open) => { if (!open) setSelected(null); }}>
+      <Dialog
+        open={selected !== null}
+        onOpenChange={(open) => {
+          if (!open) setSelected(null);
+        }}
+      >
         {selected && (
           <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto rounded-xl p-0">
             <div className="relative h-56 sm:h-72">
-              <img src={selected.image} alt={selected.imageAlt} className="h-full w-full object-cover" />
+              <img
+                src={selected.image}
+                alt={selected.imageAlt}
+                className="h-full w-full object-cover"
+              />
               <div className="absolute inset-0 bg-navy/25" />
             </div>
             <div className="p-6 sm:p-9">
               <DemoBadge label="Demo case study — replace before launch" />
               <DialogHeader className="mt-5">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">{selected.discipline}</p>
-                <DialogTitle className="mt-2 font-display text-3xl capitalize">{selected.title}</DialogTitle>
-                <DialogDescription className="sr-only">Project scope, location, client and outcome</DialogDescription>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                  {selected.discipline}
+                </p>
+                <DialogTitle className="mt-2 font-display text-3xl capitalize">
+                  {selected.title}
+                </DialogTitle>
+                <DialogDescription className="sr-only">
+                  Project scope, location, client and outcome
+                </DialogDescription>
               </DialogHeader>
               <dl className="mt-7 grid gap-5 sm:grid-cols-2">
-                <div className="rounded-lg bg-surface-cool p-4"><dt className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Location</dt><dd className="mt-2 text-sm font-semibold">{selected.location}</dd></div>
-                <div className="rounded-lg bg-surface-cool p-4"><dt className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Client</dt><dd className="mt-2 text-sm font-semibold">{selected.client}</dd></div>
-                <div className="sm:col-span-2"><dt className="text-xs font-bold uppercase tracking-wider text-primary">Scope</dt><dd className="mt-2 leading-7 text-muted-foreground">{selected.scope}</dd></div>
-                <div className="sm:col-span-2"><dt className="text-xs font-bold uppercase tracking-wider text-primary">Outcome</dt><dd className="mt-2 leading-7 text-muted-foreground">{selected.outcome}</dd></div>
+                <div className="rounded-lg bg-surface-cool p-4">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    Location
+                  </dt>
+                  <dd className="mt-2 text-sm font-semibold">{selected.location}</dd>
+                </div>
+                <div className="rounded-lg bg-surface-cool p-4">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    Client
+                  </dt>
+                  <dd className="mt-2 text-sm font-semibold">{selected.client}</dd>
+                </div>
+                <div className="sm:col-span-2">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-primary">Scope</dt>
+                  <dd className="mt-2 leading-7 text-muted-foreground">{selected.scope}</dd>
+                </div>
+                <div className="sm:col-span-2">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-primary">
+                    Outcome
+                  </dt>
+                  <dd className="mt-2 leading-7 text-muted-foreground">{selected.outcome}</dd>
+                </div>
               </dl>
             </div>
           </DialogContent>

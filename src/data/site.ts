@@ -1,11 +1,4 @@
-import {
-  Building2,
-  Cable,
-  Cog,
-  DraftingCompass,
-  Route,
-  type LucideIcon,
-} from "lucide-react";
+import { Building2, Cable, Cog, DraftingCompass, Route, type LucideIcon } from "lucide-react";
 
 export const contact = {
   address: "Erf 4425, Diaz Street, Suiderhof, Windhoek, Namibia, 9000",
@@ -56,7 +49,8 @@ export const services: Service[] = [
     title: "Civil Engineering",
     shortTitle: "Civil",
     icon: DraftingCompass,
-    summary: "Practical infrastructure solutions shaped around site, budget and long-term performance.",
+    summary:
+      "Practical infrastructure solutions shaped around site, budget and long-term performance.",
     description:
       "From first feasibility to construction support, we help turn complex site requirements into buildable, durable infrastructure.",
     capabilities: [
@@ -73,7 +67,8 @@ export const services: Service[] = [
     title: "Electrical Engineering",
     shortTitle: "Electrical",
     icon: Cable,
-    summary: "Safe, efficient power and building services designed for dependable everyday operation.",
+    summary:
+      "Safe, efficient power and building services designed for dependable everyday operation.",
     description:
       "We coordinate electrical systems with architecture, structure and operations to deliver safe installations that are straightforward to maintain.",
     capabilities: [

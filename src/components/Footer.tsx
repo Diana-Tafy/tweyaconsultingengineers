@@ -33,7 +33,8 @@ export function Footer() {
         <div>
           <Logo className="inline-block" />
           <p className="mt-6 max-w-xs text-sm leading-7 text-on-dark-muted">
-            Your trusted partner in innovative design and precision engineering, proudly based in Windhoek, Namibia.
+            Your trusted partner in innovative design and precision engineering, proudly based in
+            Windhoek, Namibia.
           </p>
           <div className="mt-6 flex gap-3">
             <a
@@ -57,7 +58,9 @@ export function Footer() {
           </div>
         </div>
         <div>
-          <h2 className="font-display text-sm font-semibold uppercase tracking-[0.16em]">Quick links</h2>
+          <h2 className="font-display text-sm font-semibold uppercase tracking-[0.16em]">
+            Quick links
+          </h2>
           <ul className="mt-6 space-y-3.5 text-sm text-on-dark-muted">
             {quickLinks.map((item) => (
               <li key={item.to}>
@@ -69,11 +72,17 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h2 className="font-display text-sm font-semibold uppercase tracking-[0.16em]">Expertise</h2>
+          <h2 className="font-display text-sm font-semibold uppercase tracking-[0.16em]">
+            Expertise
+          </h2>
           <ul className="mt-6 space-y-3.5 text-sm text-on-dark-muted">
             {services.map((service) => (
               <li key={service.id}>
-                <Link to="/services" hash={service.id} className="transition-colors hover:text-accent">
+                <Link
+                  to="/services"
+                  hash={service.id}
+                  className="transition-colors hover:text-accent"
+                >
                   {service.shortTitle} Engineering
                 </Link>
               </li>
@@ -81,19 +90,27 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h2 className="font-display text-sm font-semibold uppercase tracking-[0.16em]">Stay connected</h2>
+          <h2 className="font-display text-sm font-semibold uppercase tracking-[0.16em]">
+            Stay connected
+          </h2>
           <ul className="mt-6 space-y-4 text-sm leading-6 text-on-dark-muted">
             <li className="flex gap-3">
               <MapPin className="mt-1 h-4 w-4 shrink-0 text-accent" />
               <span>{contact.address}</span>
             </li>
             <li>
-              <a href={contact.phoneHref} className="flex gap-3 transition-colors hover:text-accent">
+              <a
+                href={contact.phoneHref}
+                className="flex gap-3 transition-colors hover:text-accent"
+              >
                 <Phone className="h-4 w-4 shrink-0 text-accent" /> {contact.phone}
               </a>
             </li>
             <li>
-              <a href={`mailto:${contact.email}`} className="flex gap-3 transition-colors hover:text-accent">
+              <a
+                href={`mailto:${contact.email}`}
+                className="flex gap-3 transition-colors hover:text-accent"
+              >
                 <Mail className="h-4 w-4 shrink-0 text-accent" /> {contact.email}
               </a>
             </li>
@@ -111,12 +128,19 @@ export function Footer() {
                 placeholder="Your email address"
                 className="min-w-0 rounded-lg border border-on-dark/15 bg-navy-soft px-3 py-2.5 text-sm text-on-dark outline-none placeholder:text-on-dark-muted focus:border-accent"
               />
-              <Button type="submit" variant="accent" size="icon" aria-label="Prepare newsletter subscription">
+              <Button
+                type="submit"
+                variant="accent"
+                size="icon"
+                aria-label="Prepare newsletter subscription"
+              >
                 <ArrowRight />
               </Button>
             </div>
             <p className="mt-2 text-[11px] leading-5 text-on-dark-muted" role="status">
-              {prepared ? "Your email app is ready; send the pre-filled request to subscribe." : "Demo signup opens a pre-filled email request."}
+              {prepared
+                ? "Your email app is ready; send the pre-filled request to subscribe."
+                : "Demo signup opens a pre-filled email request."}
             </p>
           </form>
         </div>
