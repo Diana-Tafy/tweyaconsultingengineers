@@ -7,3 +7,6 @@
 - [x] Add project filtering/modals, sliders, forms, map, WhatsApp and responsive navigation.
 - [x] Add route metadata, favicon, 404 and reduced-motion support.
 - [x] Verify the main flows and responsive presentation, then commit the changes.
+- [ ] Add the two DAT Joint Venture projects first on Projects and Home, with requested replacement imagery.
+- [ ] Add DAT partnership sections, Junias Set’s pending-approval leadership card and the two new counters.
+- [ ] Verify project ordering, filters, modals, new sections, responsive behaviour and tests, then commit.
