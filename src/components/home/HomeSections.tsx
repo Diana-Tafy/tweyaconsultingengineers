@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Crosshair,
   Lightbulb,
+  MapPin,
   MapPinned,
   Quote,
   ShieldCheck,
@@ -17,26 +18,19 @@ import { CountUp } from "@/components/CountUp";
 import { DemoBadge } from "@/components/DemoBadge";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { projects, services } from "@/data/site";
+import { companyStats, projects, services } from "@/data/site";
 import { cn } from "@/lib/utils";
-
-const stats = [
-  { value: 10, suffix: "+", label: "Years of experience" },
-  { value: 100, suffix: "+", label: "Projects completed" },
-  { value: 50, prefix: "11–", label: "Engineers & technical staff" },
-  { value: 50, suffix: "+", label: "Clients served" },
-];
 
 export function StatsBar() {
   return (
     <section className="relative z-10 -mt-14 pb-4" aria-label="Company statistics">
       <div className="container-wide">
         <div className="rounded-xl border bg-card px-6 py-8 shadow-lift sm:px-10">
-          <div className="grid grid-cols-2 gap-y-8 lg:grid-cols-4">
-            {stats.map((stat, index) => (
+          <div className="grid grid-cols-2 gap-y-8 md:grid-cols-3 lg:grid-cols-6">
+            {companyStats.map((stat, index) => (
               <div
                 key={stat.label}
-                className={cn("px-2 text-center sm:px-6", index > 0 && "lg:border-l")}
+                className={cn("px-2 text-center sm:px-4", index > 0 && "lg:border-l")}
               >
                 <p className="font-display text-3xl font-bold tracking-[-0.04em] text-primary sm:text-4xl">
                   <CountUp end={stat.value} prefix={stat.prefix ?? ""} suffix={stat.suffix ?? ""} />
@@ -44,6 +38,9 @@ export function StatsBar() {
                 <p className="mt-2 text-xs font-medium leading-5 text-muted-foreground sm:text-sm">
                   {stat.label}
                 </p>
+                {stat.detail && (
+                  <p className="mt-1 text-[10px] leading-4 text-muted-foreground">{stat.detail}</p>
+                )}
               </div>
             ))}
           </div>
@@ -244,19 +241,34 @@ export function FeaturedProjects() {
             ))}
             <div className="hero-overlay absolute inset-0" aria-hidden="true" />
             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10 lg:p-12" aria-live="polite">
-              <DemoBadge label="Demo case study" />
+              {project.isDemo ? (
+                <DemoBadge label="Demo case study" />
+              ) : (
+                <span className="inline-flex rounded-full border border-on-dark/20 bg-card px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+                  Delivered through DAT JV
+                </span>
+              )}
               <p className="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-accent">
                 {project.discipline}
               </p>
-              <h3 className="mt-3 font-display text-3xl font-bold capitalize text-on-dark sm:text-4xl">
+              <h3
+                className={cn(
+                  "mt-3 font-display text-3xl font-bold capitalize text-on-dark sm:text-4xl",
+                  !project.isDemo && "normal-case",
+                )}
+              >
                 {project.title}
               </h3>
+              <p className="mt-3 flex items-center gap-2 text-sm text-on-dark-muted">
+                <MapPin className="h-4 w-4 shrink-0 text-accent" />
+                {project.location}
+              </p>
               <p className="mt-3 max-w-xl text-sm leading-7 text-on-dark-muted sm:text-base">
                 {project.scope}
               </p>
               <Button asChild variant="accent" className="mt-6">
                 <Link to="/projects">
-                  Explore demo projects <ArrowRight />
+                  Explore projects <ArrowRight />
                 </Link>
               </Button>
             </div>

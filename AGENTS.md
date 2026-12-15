@@ -38,3 +38,5 @@ use the editor.
 - Demo enquiry, application and newsletter forms prepare an email to Tweya in the visitor's mail client; do not imply that a message was sent or stored without a connected backend.
 
 - Keep brand colours and dark-surface colour overrides in `src/styles.css`, with semantic button tokens; this preserves exact palette values and readable contrast across every page.
+- Keep DAT Joint Venture partnership content in `src/data/site.ts` and render it through `src/components/PartnershipSection.tsx` so the Home and About versions stay consistent.
+- Store project disciplines as a `categories` array and filter with `includes`; joint Transport / Civil projects must appear under both filters.

@@ -33,7 +33,7 @@ function ProjectsPage() {
             <SectionHeading
               eyebrow="Project gallery"
               title="Explore the disciplines in action."
-              description="Every item is clearly marked as a demo case study. Replace them with Tweya’s approved projects, photography and outcomes before launch."
+              description="The DAT Joint Venture projects appear first. Remaining items are clearly marked demo case studies for replacement with approved content."
             />
           </Reveal>
           <div className="mt-10">

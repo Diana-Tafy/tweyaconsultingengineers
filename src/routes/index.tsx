@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CtaBanner } from "@/components/CtaBanner";
+import { PartnershipSection } from "@/components/PartnershipSection";
 import { images } from "@/data/site";
 import { seo } from "@/lib/seo";
 import {
@@ -75,6 +76,7 @@ function HomePage() {
       </section>
       <StatsBar />
       <ServicesOverview />
+      <PartnershipSection compact />
       <WhyTweya />
       <FeaturedProjects />
       <ProcessTimeline />

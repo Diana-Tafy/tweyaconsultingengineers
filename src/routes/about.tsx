@@ -3,9 +3,10 @@ import { Compass, Eye, Flag, HeartHandshake, ShieldCheck, Target, Users } from "
 import { CtaBanner } from "@/components/CtaBanner";
 import { DemoBadge } from "@/components/DemoBadge";
 import { PageBanner } from "@/components/PageBanner";
+import { PartnershipSection } from "@/components/PartnershipSection";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { images } from "@/data/site";
+import { images, leadershipProfile } from "@/data/site";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
@@ -127,6 +128,7 @@ function AboutPage() {
           </Reveal>
         </div>
       </section>
+      <PartnershipSection />
       <section className="section-space">
         <div className="container-wide">
           <Reveal>
@@ -158,10 +160,29 @@ function AboutPage() {
             <SectionHeading
               eyebrow="Our people"
               title="The team behind the drawings."
-              description="Profile cards below are intentionally unnamed placeholders for approved team photography and biographies."
+              description="Junias Set’s biography and photo are pending client approval; the remaining cards reserve space for approved team profiles."
             />
           </Reveal>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal className="mt-12">
+            <article className="grid overflow-hidden rounded-xl border bg-card shadow-card sm:grid-cols-[0.8fr_1.2fr]">
+              <div
+                className="grid aspect-[4/3] place-items-center bg-secondary text-primary sm:aspect-auto sm:min-h-72"
+                role="img"
+                aria-label="Placeholder photo of Junias Set"
+              >
+                <Users className="h-16 w-16" strokeWidth={1} aria-hidden="true" />
+              </div>
+              <div className="p-7 sm:p-9">
+                <DemoBadge label="Pending client approval" />
+                <h3 className="mt-5 font-display text-2xl font-bold">{leadershipProfile.name}</h3>
+                <p className="mt-2 text-sm font-semibold text-primary">{leadershipProfile.role}</p>
+                <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                  {leadershipProfile.bio}
+                </p>
+              </div>
+            </article>
+          </Reveal>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
               "Director / Principal Engineer",
               "Civil Engineer",

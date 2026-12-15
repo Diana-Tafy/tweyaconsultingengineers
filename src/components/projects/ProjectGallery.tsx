@@ -37,8 +37,7 @@ export function ProjectGallery() {
         ))}
       </div>
       <p className="mt-5 text-sm text-muted-foreground" aria-live="polite">
-        Showing {visibleProjects.length} demo{" "}
-        {visibleProjects.length === 1 ? "project" : "projects"}
+        Showing {visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}
       </p>
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {visibleProjects.map((project, index) => (
@@ -46,7 +45,7 @@ export function ProjectGallery() {
             <button
               type="button"
               onClick={() => setSelected(project)}
-              className="card-lift group block w-full overflow-hidden rounded-xl border bg-card text-left shadow-card"
+              className="card-lift group block h-full w-full overflow-hidden rounded-xl border bg-card text-left shadow-card"
               aria-label={`View details for ${project.title}`}
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-navy">
@@ -61,18 +60,32 @@ export function ProjectGallery() {
                   <ArrowUpRight />
                 </span>
                 <span className="absolute bottom-4 left-4">
-                  <DemoBadge />
+                  {project.isDemo ? (
+                    <DemoBadge />
+                  ) : (
+                    <span className="inline-flex rounded-full border border-on-dark/20 bg-card px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+                      Delivered through DAT JV
+                    </span>
+                  )}
                 </span>
               </div>
               <div className="p-6">
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
                   {project.discipline}
                 </p>
-                <h2 className="mt-3 font-display text-xl font-bold capitalize">{project.title}</h2>
+                <h2
+                  className={cn(
+                    "mt-3 font-display text-xl font-bold capitalize",
+                    !project.isDemo && "normal-case",
+                  )}
+                >
+                  {project.title}
+                </h2>
                 <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-                  <MapPin className="h-4 w-4 text-accent" />
+                  <MapPin className="h-4 w-4 shrink-0 text-accent" />
                   {project.location}
                 </p>
+                <p className="mt-4 text-sm leading-6 text-muted-foreground">{project.scope}</p>
               </div>
             </button>
           </Reveal>
@@ -95,12 +108,23 @@ export function ProjectGallery() {
               <div className="absolute inset-0 bg-navy/25" />
             </div>
             <div className="p-6 sm:p-9">
-              <DemoBadge label="Demo case study — replace before launch" />
+              {selected.isDemo ? (
+                <DemoBadge label="Demo case study — replace before launch" />
+              ) : (
+                <span className="inline-flex rounded-full border border-primary/20 bg-secondary px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+                  Delivered through DAT JV
+                </span>
+              )}
               <DialogHeader className="mt-5">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
                   {selected.discipline}
                 </p>
-                <DialogTitle className="mt-2 font-display text-3xl capitalize">
+                <DialogTitle
+                  className={cn(
+                    "mt-2 font-display text-3xl capitalize",
+                    !selected.isDemo && "normal-case",
+                  )}
+                >
                   {selected.title}
                 </DialogTitle>
                 <DialogDescription className="sr-only">
@@ -124,13 +148,20 @@ export function ProjectGallery() {
                   <dt className="text-xs font-bold uppercase tracking-wider text-primary">Scope</dt>
                   <dd className="mt-2 leading-7 text-muted-foreground">{selected.scope}</dd>
                 </div>
-                <div className="sm:col-span-2">
-                  <dt className="text-xs font-bold uppercase tracking-wider text-primary">
-                    Outcome
-                  </dt>
-                  <dd className="mt-2 leading-7 text-muted-foreground">{selected.outcome}</dd>
-                </div>
+                {selected.outcome && (
+                  <div className="sm:col-span-2">
+                    <dt className="text-xs font-bold uppercase tracking-wider text-primary">
+                      Outcome
+                    </dt>
+                    <dd className="mt-2 leading-7 text-muted-foreground">{selected.outcome}</dd>
+                  </div>
+                )}
               </dl>
+              {selected.note && (
+                <p className="mt-6 rounded-lg border-l-4 border-primary bg-surface-cool p-4 text-sm leading-6 text-muted-foreground">
+                  {selected.note}
+                </p>
+              )}
             </div>
           </DialogContent>
         )}

@@ -1,4 +1,8 @@
 import { Building2, Cable, Cog, DraftingCompass, Route, type LucideIcon } from "lucide-react";
+import iipandaRoadAsset from "@/assets/iipanda-road-construction.jpg.asset.json";
+import mechanicalPlantRoomAsset from "@/assets/mechanical-plant-room.jpg.asset.json";
+import outeRiverBridgeAsset from "@/assets/oute-river-bridge.jpg.asset.json";
+import waterInfrastructureAsset from "@/assets/water-infrastructure-pipes.jpg.asset.json";
 
 export const contact = {
   address: "Erf 4425, Diaz Street, Suiderhof, Windhoek, Namibia, 9000",
@@ -25,10 +29,13 @@ export const images = {
   structural: unsplash("photo-1487958449943-2429e8be8625"),
   transport: unsplash("photo-1503387762-592deb58ef4e"),
   mechanical: unsplash("photo-1565793298595-6a879b1d9492"),
-  water: unsplash("photo-1585704032915-c3400ca199e7"),
+  water: waterInfrastructureAsset.url,
   energy: unsplash("photo-1509391366360-2e959784a276"),
   namibia: unsplash("photo-1547471080-7cc2caa01a7e"),
   blueprint: unsplash("photo-1503387762-592deb58ef4e"),
+  outeBridge: outeRiverBridgeAsset.url,
+  roadPaving: iipandaRoadAsset.url,
+  projectMechanical: mechanicalPlantRoomAsset.url,
 } as const;
 
 export type Service = {
@@ -133,38 +140,104 @@ export const services: Service[] = [
   },
 ];
 
+export type CompanyStat = {
+  value: number;
+  label: string;
+  prefix?: string;
+  suffix?: string;
+  detail?: string;
+};
+
+export const companyStats: CompanyStat[] = [
+  { value: 10, suffix: "+", label: "Years of experience" },
+  { value: 100, suffix: "+", label: "Projects completed" },
+  { value: 50, prefix: "11–", label: "Engineers & technical staff" },
+  { value: 50, suffix: "+", label: "Clients served" },
+  { value: 3, label: "Regions Served", detail: "Khomas · Kunene · Omusati" },
+  { value: 2, label: "Joint Venture Projects", detail: "DAT Joint Venture" },
+];
+
+export const partnership = {
+  eyebrow: "Partnerships",
+  title: "Stronger Together: The DAT Joint Venture",
+  description:
+    "Tweya Consulting Engineers has partnered with D&P Engineers and Archetype Project Consultants to deliver road and bridge infrastructure projects across Namibia, combining multidisciplinary expertise for stronger outcomes.",
+  partners: ["Tweya Consulting Engineers", "D&P Engineers", "Archetype Project Consultants"],
+} as const;
+
+export const leadershipProfile = {
+  name: "Junias Set, Pr. Eng",
+  role: "Transportation / Civil Engineer",
+  bio: "Placeholder biography: add Junias Set’s approved professional profile, experience and leadership focus here.",
+} as const;
+
 export type ProjectCategory = Service["id"];
 export type Project = {
   id: number;
   title: string;
-  category: ProjectCategory;
+  categories: ProjectCategory[];
   discipline: string;
   location: string;
   client: string;
   scope: string;
-  outcome: string;
+  outcome?: string;
   image: string;
   imageAlt: string;
+  isDemo: boolean;
+  datJv?: boolean;
+  note?: string;
 };
 
-// Replace every item below with an approved Tweya case study before launch.
+// The DAT JV projects are client-supplied; all remaining entries are demo placeholders.
 export const projects: Project[] = [
+  {
+    id: 7,
+    title: "Oute River Bridge, DR3703, Kunene Region",
+    categories: ["transport", "civil"],
+    discipline: "Transport / Civil",
+    location: "Kunene Region, Namibia",
+    client: "DAT Joint Venture",
+    scope:
+      "Design of a river bridge on district road DR3703 in the Kunene Region, improving access and connectivity for local communities.",
+    image: images.outeBridge,
+    imageAlt: "Illustrative stock photo of a river bridge",
+    isDemo: false,
+    datJv: true,
+    note: "Project details to be confirmed with client.",
+  },
+  {
+    id: 8,
+    title:
+      "Road Construction: Iipanda yaAmiti Settlement to Andreas Amushila Primary School, Omusati Region",
+    categories: ["transport", "civil"],
+    discipline: "Transport / Civil",
+    location: "Omusati Region, Namibia",
+    client: "DAT Joint Venture",
+    scope:
+      "Design of a road linking the Iipanda yaAmiti settlement with Andreas Amushila Primary School, improving safe access to education for the community.",
+    image: images.roadPaving,
+    imageAlt: "Illustrative stock photo of a road being paved",
+    isDemo: false,
+    datJv: true,
+    note: "Project details to be confirmed with client.",
+  },
   {
     id: 1,
     title: "Demo civil project",
-    category: "civil",
+    categories: ["civil"],
     discipline: "Water & civil infrastructure",
     location: "Namibia — demo location",
     client: "Approved client details to be added",
     scope: "Placeholder scope: site infrastructure, drainage and construction support.",
     outcome: "Replace with a verified project outcome and measurable result.",
     image: images.water,
-    imageAlt: "Placeholder image of water infrastructure installation",
+    imageAlt: "Placeholder image of large industrial water pipes",
+    isDemo: true,
   },
   {
     id: 2,
     title: "Demo electrical project",
-    category: "electrical",
+    categories: ["electrical"],
     discipline: "Power & renewable energy",
     location: "Namibia — demo location",
     client: "Approved client details to be added",
@@ -172,11 +245,12 @@ export const projects: Project[] = [
     outcome: "Replace with a verified project outcome and measurable result.",
     image: images.energy,
     imageAlt: "Placeholder image of a solar energy installation",
+    isDemo: true,
   },
   {
     id: 3,
     title: "Demo structural project",
-    category: "structural",
+    categories: ["structural"],
     discipline: "Buildings & structures",
     location: "Namibia — demo location",
     client: "Approved client details to be added",
@@ -184,35 +258,38 @@ export const projects: Project[] = [
     outcome: "Replace with a verified project outcome and measurable result.",
     image: images.structural,
     imageAlt: "Placeholder image of a contemporary building structure",
+    isDemo: true,
   },
   {
     id: 4,
     title: "Demo transport project",
-    category: "transport",
+    categories: ["transport"],
     discipline: "Roads & access",
     location: "Namibia — demo location",
     client: "Approved client details to be added",
     scope: "Placeholder scope: road geometry, pavement and stormwater design.",
     outcome: "Replace with a verified project outcome and measurable result.",
-    image: images.transport,
-    imageAlt: "Placeholder image of road infrastructure works",
+    image: images.roadPaving,
+    imageAlt: "Placeholder image of a road under construction",
+    isDemo: true,
   },
   {
     id: 5,
     title: "Demo mechanical project",
-    category: "mechanical",
+    categories: ["mechanical"],
     discipline: "Mechanical building services",
     location: "Namibia — demo location",
     client: "Approved client details to be added",
     scope: "Placeholder scope: HVAC, ventilation and plant coordination.",
     outcome: "Replace with a verified project outcome and measurable result.",
-    image: images.mechanical,
-    imageAlt: "Placeholder image of mechanical engineering plant",
+    image: images.projectMechanical,
+    imageAlt: "Placeholder image of an industrial plant room with pipework",
+    isDemo: true,
   },
   {
     id: 6,
     title: "Demo civil project",
-    category: "civil",
+    categories: ["civil"],
     discipline: "Site development",
     location: "Namibia — demo location",
     client: "Approved client details to be added",
@@ -220,6 +297,7 @@ export const projects: Project[] = [
     outcome: "Replace with a verified project outcome and measurable result.",
     image: images.civil,
     imageAlt: "Placeholder image of civil construction works",
+    isDemo: true,
   },
 ];
 
