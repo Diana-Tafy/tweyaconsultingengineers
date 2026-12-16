@@ -11,3 +11,8 @@
 - [x] Add DAT partnership sections, Junias Set’s pending-approval leadership card and the two new counters.
 - [x] Verify project ordering, filters, modals, new sections, responsive behaviour and tests.
 - [x] Commit the completed content update.
+- [ ] Limit and make the three approved home statistics individually hideable.
+- [ ] Hide testimonials and client/partner logos behind independent settings.
+- [ ] Label illustrative photography on real project displays.
+- [ ] Extract the footer demo ribbon behind one demo-mode setting.
+- [ ] Verify the content changes, run tests and commit.

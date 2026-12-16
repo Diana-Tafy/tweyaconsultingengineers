@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Facebook, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { DemoRibbon } from "@/components/DemoRibbon";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { contact, services } from "@/data/site";
@@ -148,9 +149,7 @@ export function Footer() {
       <div className="border-t border-on-dark/10">
         <div className="container-wide flex flex-col gap-4 py-6 text-xs text-on-dark-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Tweya Consulting Engineers. All rights reserved.</p>
-          <p className="rounded-full border border-on-dark/15 px-3 py-1.5 text-center">
-            Demo prepared for Tweya Consulting Engineers
-          </p>
+          <DemoRibbon />
         </div>
       </div>
     </footer>

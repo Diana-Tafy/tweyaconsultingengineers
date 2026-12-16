@@ -18,16 +18,19 @@ import { CountUp } from "@/components/CountUp";
 import { DemoBadge } from "@/components/DemoBadge";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { companyStats, projects, services } from "@/data/site";
+import { companyStats, projects, services, siteSettings } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 export function StatsBar() {
+  const visibleStats = companyStats.filter((stat) => stat.isVisible);
+  if (visibleStats.length === 0) return null;
+
   return (
     <section className="relative z-10 -mt-14 pb-4" aria-label="Company statistics">
       <div className="container-wide">
         <div className="rounded-xl border bg-card px-6 py-8 shadow-lift sm:px-10">
-          <div className="grid grid-cols-2 gap-y-8 md:grid-cols-3 lg:grid-cols-6">
-            {companyStats.map((stat, index) => (
+          <div className="grid grid-cols-2 gap-y-8 md:grid-cols-3">
+            {visibleStats.map((stat, index) => (
               <div
                 key={stat.label}
                 className={cn("px-2 text-center sm:px-4", index > 0 && "lg:border-l")}
@@ -240,6 +243,11 @@ export function FeaturedProjects() {
               />
             ))}
             <div className="hero-overlay absolute inset-0" aria-hidden="true" />
+            {project.imageIsIllustrative && (
+              <span className="absolute left-6 top-6 rounded-full bg-navy/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-on-dark backdrop-blur-sm sm:left-10 sm:top-10">
+                Illustrative image
+              </span>
+            )}
             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10 lg:p-12" aria-live="polite">
               {project.isDemo ? (
                 <DemoBadge label="Demo case study" />
@@ -380,68 +388,78 @@ export function Testimonials() {
         (current + direction + testimonialPlaceholders.length) % testimonialPlaceholders.length,
     );
 
+  if (!siteSettings.showTestimonials && !siteSettings.showClientPartnerLogos) return null;
+
   return (
     <section className="section-space bg-surface-cool">
-      <div className="container-wide grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:items-center">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Client voices"
-            title="Trust is built in the doing."
-            description="This demo reserves space for verified client feedback and partner branding."
-          />
-        </Reveal>
-        <Reveal>
-          <div className="rounded-2xl border bg-card p-7 shadow-card sm:p-10">
-            <Quote className="h-10 w-10 text-accent" fill="currentColor" />
-            <div className="min-h-40 py-7" aria-live="polite">
-              <DemoBadge label="Testimonial placeholder" />
-              <p className="mt-5 font-display text-xl font-medium leading-9 text-foreground sm:text-2xl">
-                “{testimonialPlaceholders[active]}”
-              </p>
-              <p className="mt-6 text-sm font-semibold text-primary">Client name · Organisation</p>
-              <p className="mt-1 text-xs text-muted-foreground">Approved attribution to be added</p>
-            </div>
-            <div className="flex items-center justify-between border-t pt-5">
-              <span className="text-xs font-semibold text-muted-foreground">
-                0{active + 1} / 0{testimonialPlaceholders.length}
-              </span>
-              <div className="flex gap-2">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  onClick={() => move(-1)}
-                  aria-label="Previous testimonial"
-                >
-                  <ChevronLeft />
-                </Button>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  onClick={() => move(1)}
-                  aria-label="Next testimonial"
-                >
-                  <ChevronRight />
-                </Button>
+      {siteSettings.showTestimonials && (
+        <div className="container-wide grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:items-center">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Client voices"
+              title="Trust is built in the doing."
+              description="This demo reserves space for verified client feedback and partner branding."
+            />
+          </Reveal>
+          <Reveal>
+            <div className="rounded-2xl border bg-card p-7 shadow-card sm:p-10">
+              <Quote className="h-10 w-10 text-accent" fill="currentColor" />
+              <div className="min-h-40 py-7" aria-live="polite">
+                <DemoBadge label="Testimonial placeholder" />
+                <p className="mt-5 font-display text-xl font-medium leading-9 text-foreground sm:text-2xl">
+                  “{testimonialPlaceholders[active]}”
+                </p>
+                <p className="mt-6 text-sm font-semibold text-primary">
+                  Client name · Organisation
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Approved attribution to be added
+                </p>
+              </div>
+              <div className="flex items-center justify-between border-t pt-5">
+                <span className="text-xs font-semibold text-muted-foreground">
+                  0{active + 1} / 0{testimonialPlaceholders.length}
+                </span>
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={() => move(-1)}
+                    aria-label="Previous testimonial"
+                  >
+                    <ChevronLeft />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={() => move(1)}
+                    aria-label="Next testimonial"
+                  >
+                    <ChevronRight />
+                  </Button>
+                </div>
               </div>
             </div>
-          </div>
-        </Reveal>
-      </div>
-      <div className="container-wide mt-14">
-        <p className="text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-          Client & partner logo placeholders
-        </p>
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {Array.from({ length: 6 }, (_, index) => (
-            <div
-              key={index}
-              className="grid h-20 place-items-center rounded-lg border bg-background text-xs font-semibold text-muted-foreground"
-            >
-              Logo {String(index + 1).padStart(2, "0")}
-            </div>
-          ))}
+          </Reveal>
         </div>
-      </div>
+      )}
+      {siteSettings.showClientPartnerLogos && (
+        <div className={cn("container-wide", siteSettings.showTestimonials && "mt-14")}>
+          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+            Client & partner logo placeholders
+          </p>
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {Array.from({ length: 6 }, (_, index) => (
+              <div
+                key={index}
+                className="grid h-20 place-items-center rounded-lg border bg-background text-xs font-semibold text-muted-foreground"
+              >
+                Logo {String(index + 1).padStart(2, "0")}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

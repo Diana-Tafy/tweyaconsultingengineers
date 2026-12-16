@@ -18,6 +18,12 @@ export const contact = {
 export const announcement =
   "Our office is closed from 10 December 2026 and re-opens on 4 January 2027. Wishing you a blessed festive season.";
 
+export const siteSettings = {
+  demoMode: true,
+  showTestimonials: false,
+  showClientPartnerLogos: false,
+};
+
 const unsplash = (id: string, width = 1800) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
 
@@ -146,15 +152,18 @@ export type CompanyStat = {
   prefix?: string;
   suffix?: string;
   detail?: string;
+  isVisible: boolean;
 };
 
 export const companyStats: CompanyStat[] = [
-  { value: 10, suffix: "+", label: "Years of experience" },
-  { value: 100, suffix: "+", label: "Projects completed" },
-  { value: 50, prefix: "11–", label: "Engineers & technical staff" },
-  { value: 50, suffix: "+", label: "Clients served" },
-  { value: 3, label: "Regions Served", detail: "Khomas · Kunene · Omusati" },
-  { value: 2, label: "Joint Venture Projects", detail: "DAT Joint Venture" },
+  { value: 2015, label: "Established", isVisible: true },
+  {
+    value: 3,
+    label: "Regions Served",
+    detail: "Khomas · Kunene · Omusati",
+    isVisible: true,
+  },
+  { value: 2, label: "Joint Venture Projects", detail: "DAT Joint Venture", isVisible: true },
 ];
 
 export const partnership = {
@@ -183,6 +192,7 @@ export type Project = {
   outcome?: string;
   image: string;
   imageAlt: string;
+  imageIsIllustrative?: boolean;
   isDemo: boolean;
   datJv?: boolean;
   note?: string;
@@ -201,6 +211,7 @@ export const projects: Project[] = [
       "Design of a river bridge on district road DR3703 in the Kunene Region, improving access and connectivity for local communities.",
     image: images.outeBridge,
     imageAlt: "Illustrative stock photo of a river bridge",
+    imageIsIllustrative: true,
     isDemo: false,
     datJv: true,
     note: "Project details to be confirmed with client.",
@@ -217,6 +228,7 @@ export const projects: Project[] = [
       "Design of a road linking the Iipanda yaAmiti settlement with Andreas Amushila Primary School, improving safe access to education for the community.",
     image: images.roadPaving,
     imageAlt: "Illustrative stock photo of a road being paved",
+    imageIsIllustrative: true,
     isDemo: false,
     datJv: true,
     note: "Project details to be confirmed with client.",

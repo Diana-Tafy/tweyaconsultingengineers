@@ -56,6 +56,11 @@ export function ProjectGallery() {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-navy/20 transition-colors group-hover:bg-navy/45" />
+                {project.imageIsIllustrative && (
+                  <span className="absolute left-4 top-4 rounded-full bg-navy/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-on-dark backdrop-blur-sm">
+                    Illustrative image
+                  </span>
+                )}
                 <span className="absolute right-4 top-4 grid h-11 w-11 translate-y-2 place-items-center rounded-full bg-accent text-accent-foreground opacity-0 transition-all group-hover:translate-y-0 group-hover:opacity-100">
                   <ArrowUpRight />
                 </span>
@@ -106,6 +111,11 @@ export function ProjectGallery() {
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-navy/25" />
+              {selected.imageIsIllustrative && (
+                <span className="absolute left-4 top-4 rounded-full bg-navy/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-on-dark backdrop-blur-sm">
+                  Illustrative image
+                </span>
+              )}
             </div>
             <div className="p-6 sm:p-9">
               {selected.isDemo ? (
