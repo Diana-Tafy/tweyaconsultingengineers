@@ -10,4 +10,4 @@
 - [x] Add the two DAT Joint Venture projects first on Projects and Home, with requested replacement imagery.
 - [x] Add DAT partnership sections, Junias Set’s pending-approval leadership card and the two new counters.
 - [x] Verify project ordering, filters, modals, new sections, responsive behaviour and tests.
-- [ ] Commit the completed content update.
+- [x] Commit the completed content update.
