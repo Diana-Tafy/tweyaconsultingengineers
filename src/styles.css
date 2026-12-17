@@ -186,6 +186,22 @@
     linear-gradient(0deg, color-mix(in oklab, var(--navy) 72%, transparent), transparent 65%);
 }
 
+/* Preserve photo detail while keeping banner text readable on the navy side. */
+.banner-photo-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--navy) 78%, transparent) 0%,
+      color-mix(in srgb, var(--navy) 55%, transparent) 40%,
+      color-mix(in srgb, var(--navy) 12%, transparent) 100%
+    ),
+    linear-gradient(0deg, color-mix(in srgb, var(--navy) 58%, transparent), transparent 70%);
+}
+
+.blueprint-grid.banner-photo-grid {
+  opacity: 0.04;
+}
+
 /* Keep the contact photograph clear, shading only the desktop heading area. */
 .contact-banner-shade {
   background: radial-gradient(

@@ -30,13 +30,13 @@ function HomePage() {
     <>
       <section className="relative flex min-h-[780px] items-center overflow-hidden bg-navy pb-32 pt-40 sm:min-h-[820px] lg:min-h-[760px] lg:pb-36">
         <img
-          src={images.hero}
+          src={images.hero.replace(/([?&])w=\d+/, "$1w=2560").replace(/([?&])q=\d+/, "$1q=95")}
           alt="Engineers wearing hard hats on a construction site"
           className="absolute inset-0 h-full w-full object-cover object-center"
           fetchPriority="high"
         />
-        <div className="hero-overlay absolute inset-0" aria-hidden="true" />
-        <div className="blueprint-grid absolute inset-0" aria-hidden="true" />
+        <div className="banner-photo-overlay absolute inset-0" aria-hidden="true" />
+        <div className="blueprint-grid banner-photo-grid absolute inset-0" aria-hidden="true" />
         <div className="container-wide relative">
           <div className="max-w-4xl">
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-on-dark/20 bg-navy/35 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-on-dark backdrop-blur-sm">

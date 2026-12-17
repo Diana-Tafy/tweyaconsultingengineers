@@ -14,9 +14,14 @@ export function PageBanner({
 }) {
   return (
     <section className="page-banner relative flex min-h-[430px] items-end overflow-hidden bg-navy pb-16 pt-40 sm:min-h-[480px] sm:pb-20">
-      <img src={image} alt={imageAlt} className="absolute inset-0 h-full w-full object-cover" />
-      <div className="hero-overlay absolute inset-0" aria-hidden="true" />
-      <div className="blueprint-grid absolute inset-0" aria-hidden="true" />
+      <img
+        src={image.replace(/([?&])w=\d+/, "$1w=2560").replace(/([?&])q=\d+/, "$1q=95")}
+        alt={imageAlt}
+        fetchPriority="high"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+      <div className="banner-photo-overlay absolute inset-0" aria-hidden="true" />
+      <div className="blueprint-grid banner-photo-grid absolute inset-0" aria-hidden="true" />
       <div className="container-wide relative">
         <nav
           aria-label="Breadcrumb"
