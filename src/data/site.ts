@@ -1,4 +1,5 @@
 import { Building2, Cable, Cog, DraftingCompass, Route, type LucideIcon } from "lucide-react";
+import contactBannerAsset from "@/assets/tweya-contact-equipment.png.asset.json";
 import iipandaRoadAsset from "@/assets/iipanda-road-construction.jpg.asset.json";
 import mechanicalPlantRoomAsset from "@/assets/mechanical-plant-room.jpg.asset.json";
 import outeRiverBridgeAsset from "@/assets/oute-river-bridge.jpg.asset.json";
@@ -42,7 +43,11 @@ export const images = {
   outeBridge: outeRiverBridgeAsset.url,
   roadPaving: iipandaRoadAsset.url,
   projectMechanical: mechanicalPlantRoomAsset.url,
+  contactBanner: contactBannerAsset.url,
 } as const;
+
+export const contactBannerAlt =
+  "Tweya-branded white hard hat and yellow reflective vest beside a laptop, blueprints and engineering equipment";
 
 export type Service = {
   id: "civil" | "electrical" | "structural" | "transport" | "mechanical";

@@ -21,12 +21,7 @@ export const Route = createFileRoute("/projects")({
 function ProjectsPage() {
   return (
     <>
-      <PageBanner
-        title="Projects"
-        eyebrow="Our work"
-        image={images.structural}
-        imageAlt="Modern engineered building"
-      />
+      <PageBanner title="Projects" eyebrow="Our work" />
       <section className="section-space">
         <div className="container-wide">
           <Reveal>

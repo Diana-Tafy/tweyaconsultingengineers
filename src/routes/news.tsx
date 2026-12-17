@@ -21,12 +21,7 @@ export const Route = createFileRoute("/news")({
 function NewsPage() {
   return (
     <>
-      <PageBanner
-        title="News & updates"
-        eyebrow="Ideas and company news"
-        image={images.blueprint}
-        imageAlt="Construction drawings and building work"
-      />
+      <PageBanner title="News & updates" eyebrow="Ideas and company news" />
       <section className="section-space">
         <div className="container-wide">
           <Reveal>

@@ -23,12 +23,7 @@ export const Route = createFileRoute("/services")({
 function ServicesPage() {
   return (
     <>
-      <PageBanner
-        title="Engineering services"
-        eyebrow="Integrated expertise"
-        image={images.civil}
-        imageAlt="Civil engineering construction site"
-      />
+      <PageBanner title="Engineering services" eyebrow="Integrated expertise" />
       <section className="section-space">
         <div className="container-wide grid gap-12 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
           <aside>
