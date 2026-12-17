@@ -186,6 +186,15 @@
     linear-gradient(0deg, color-mix(in oklab, var(--navy) 72%, transparent), transparent 65%);
 }
 
+/* Keep the contact photograph clear, shading only the desktop heading area. */
+.contact-banner-shade {
+  background: radial-gradient(
+    ellipse at top left,
+    color-mix(in srgb, var(--navy) 85%, transparent),
+    transparent 58%
+  );
+}
+
 .blueprint-grid {
   opacity: 0.15;
   background-image:

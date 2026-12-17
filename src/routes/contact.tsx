@@ -1,10 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Facebook, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ChevronRight, Facebook, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import contactBanner from "@/assets/tweya-contact-equipment.png.asset.json";
 import { EnquiryForm } from "@/components/EnquiryForm";
-import { PageBanner } from "@/components/PageBanner";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { contact, images } from "@/data/site";
+import { contact } from "@/data/site";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
@@ -13,7 +13,6 @@ export const Route = createFileRoute("/contact")({
       title: "Contact Tweya Consulting Engineers | Windhoek",
       description:
         "Request a quote or consultation from Tweya Consulting Engineers at Erf 4425, Diaz Street, Suiderhof, Windhoek, Namibia.",
-      image: images.hero,
     }),
   component: ContactPage,
 });
@@ -22,12 +21,40 @@ function ContactPage() {
   const mapQuery = encodeURIComponent(contact.address);
   return (
     <>
-      <PageBanner
-        title="Let’s talk about your project"
-        eyebrow="Contact Tweya"
-        image={images.hero}
-        imageAlt="Engineers ready to discuss a construction project"
-      />
+      <section
+        aria-label="Contact banner"
+        className="contact-banner relative overflow-hidden bg-navy lg:h-[540px]"
+      >
+        <div className="container-wide relative z-10 pb-8 pt-32 sm:pb-10 sm:pt-36 lg:pt-40">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-6 flex items-center gap-2 text-sm text-on-dark-muted"
+          >
+            <Link to="/" className="transition-colors hover:text-accent">
+              Home
+            </Link>
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            <span className="text-on-dark">Contact Us</span>
+          </nav>
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.24em] text-accent">
+            Contact Tweya
+          </p>
+          <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-on-dark sm:text-5xl lg:text-6xl">
+            Contact Us
+          </h1>
+        </div>
+        <div className="relative aspect-[1672/941] w-full lg:absolute lg:inset-x-0 lg:bottom-0 lg:top-24 lg:aspect-auto">
+          <img
+            src={contactBanner.url}
+            alt="Tweya-branded white hard hat and yellow reflective vest beside a laptop, blueprints and engineering equipment"
+            width={1672}
+            height={941}
+            fetchPriority="high"
+            className="h-full w-full object-cover object-center"
+          />
+          <div className="contact-banner-shade absolute inset-0 hidden lg:block" aria-hidden="true" />
+        </div>
+      </section>
       <section className="section-space">
         <div className="container-wide">
           <Reveal>
