@@ -46,7 +46,12 @@ const values = [
 function AboutPage() {
   return (
     <>
-      <PageBanner title="About Tweya" eyebrow="Who we are" />
+      <PageBanner
+        title="About Tweya"
+        eyebrow="Who we are"
+        image={images.about}
+        imageAlt="Engineer reviewing technical systems"
+      />
       <section className="section-space">
         <div className="container-wide grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal>

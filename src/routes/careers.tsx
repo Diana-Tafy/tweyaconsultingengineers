@@ -40,7 +40,12 @@ const benefits = [
 function CareersPage() {
   return (
     <>
-      <PageBanner title="Careers at Tweya" eyebrow="Grow with us" />
+      <PageBanner
+        title="Careers at Tweya"
+        eyebrow="Grow with us"
+        image={images.hero}
+        imageAlt="Engineering professionals on a construction site"
+      />
       <section className="section-space">
         <div className="container-wide">
           <Reveal>

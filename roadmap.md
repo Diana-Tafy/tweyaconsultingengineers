@@ -16,3 +16,6 @@
 - [x] Label illustrative photography on real project displays.
 - [x] Extract the footer demo ribbon behind one demo-mode setting.
 - [x] Verify the content changes, run tests and commit.
+
+- [x] Match About–Careers banner heights to Contact while keeping each page’s original photo.
+- [x] Check matching heights on desktop, tablet and mobile, then save the update.
