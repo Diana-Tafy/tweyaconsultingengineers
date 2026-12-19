@@ -8,8 +8,10 @@ import { contact } from "@/data/site";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
+  staticData: { sitemap: true },
   head: () =>
     seo({
+      path: "/contact",
       title: "Contact Tweya Consulting Engineers | Windhoek",
       description:
         "Request a quote or consultation from Tweya Consulting Engineers at Erf 4425, Diaz Street, Suiderhof, Windhoek, Namibia.",
@@ -52,7 +54,10 @@ function ContactPage() {
             fetchPriority="high"
             className="h-full w-full object-cover object-center"
           />
-          <div className="contact-banner-shade absolute inset-0 hidden lg:block" aria-hidden="true" />
+          <div
+            className="contact-banner-shade absolute inset-0 hidden lg:block"
+            aria-hidden="true"
+          />
         </div>
       </section>
       <section className="section-space">

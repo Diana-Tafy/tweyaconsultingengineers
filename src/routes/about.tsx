@@ -10,12 +10,13 @@ import { images, leadershipProfile } from "@/data/site";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
+  staticData: { sitemap: true },
   head: () =>
     seo({
+      path: "/about",
       title: "About Tweya | Consulting Engineers in Windhoek",
       description:
         "Meet Tweya Consulting Engineers: a proudly Namibian consultancy focused on practical design, precision, safety and local expertise.",
-      image: images.about,
     }),
   component: AboutPage,
 });
@@ -58,6 +59,8 @@ function AboutPage() {
             <div className="relative">
               <img
                 src={images.civil}
+                loading="lazy"
+                decoding="async"
                 alt="Construction professionals collaborating on site"
                 className="aspect-[4/5] w-full rounded-2xl object-cover shadow-lift"
               />
@@ -208,6 +211,8 @@ function AboutPage() {
       <section className="section-space relative overflow-hidden bg-navy">
         <img
           src={images.namibia}
+          loading="lazy"
+          decoding="async"
           alt="Namibian landscape"
           className="absolute inset-0 h-full w-full object-cover opacity-25"
         />

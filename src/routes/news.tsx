@@ -4,16 +4,16 @@ import { NewsGrid } from "@/components/NewsGrid";
 import { PageBanner } from "@/components/PageBanner";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { images } from "@/data/site";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/news")({
+  staticData: { sitemap: true },
   head: () =>
     seo({
+      path: "/news",
       title: "News & Engineering Insights | Tweya Consulting Engineers",
       description:
         "Read Tweya company updates and practical engineering insights about design, coordination and building for Namibian conditions.",
-      image: images.blueprint,
     }),
   component: NewsPage,
 });

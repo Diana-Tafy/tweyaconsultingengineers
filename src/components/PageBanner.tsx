@@ -18,6 +18,8 @@ export function PageBanner({
         src={image.replace(/([?&])w=\d+/, "$1w=2560").replace(/([?&])q=\d+/, "$1q=95")}
         alt={imageAlt}
         fetchPriority="high"
+        width={2560}
+        height={1440}
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
       <div className="banner-photo-overlay absolute inset-0" aria-hidden="true" />

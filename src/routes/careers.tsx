@@ -5,16 +5,17 @@ import { DemoBadge } from "@/components/DemoBadge";
 import { PageBanner } from "@/components/PageBanner";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { images, vacancies } from "@/data/site";
+import { vacancies } from "@/data/site";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/careers")({
+  staticData: { sitemap: true },
   head: () =>
     seo({
+      path: "/careers",
       title: "Careers | Tweya Consulting Engineers",
       description:
         "Explore example engineering opportunities and prepare an application to Tweya Consulting Engineers in Windhoek, Namibia.",
-      image: images.hero,
     }),
   component: CareersPage,
 });

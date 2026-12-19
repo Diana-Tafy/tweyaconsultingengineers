@@ -41,3 +41,5 @@ use the editor.
 - Keep DAT Joint Venture partnership content in `src/data/site.ts` and render it through `src/components/PartnershipSection.tsx` so the Home and About versions stay consistent.
 - Store project disciplines as a `categories` array and filter with `includes`; joint Transport / Civil projects must appear under both filters.
 - Keep provisional section visibility and demo mode in `siteSettings`; render the footer ribbon only through `DemoRibbon` and use each stat's `isVisible` flag so later admin settings can control them without presentation changes.
+- Derive public contact details and ProfessionalService JSON-LD from `siteSettings.company`; keep page canonical origins in those settings so a later admin source cannot introduce mismatched business facts.
+- Keep the router-derived sitemap inventory with explicit `staticData.sitemap` decisions on every route; use page-specific canonical URLs and omit unsupported lastmod dates.

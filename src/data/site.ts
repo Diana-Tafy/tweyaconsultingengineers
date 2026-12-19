@@ -4,25 +4,51 @@ import mechanicalPlantRoomAsset from "@/assets/mechanical-plant-room.jpg.asset.j
 import outeRiverBridgeAsset from "@/assets/oute-river-bridge.jpg.asset.json";
 import waterInfrastructureAsset from "@/assets/water-infrastructure-pipes.jpg.asset.json";
 
-export const contact = {
-  address: "Erf 4425, Diaz Street, Suiderhof, Windhoek, Namibia, 9000",
-  phone: "+264 61 236 889",
-  phoneHref: "tel:+26461236889",
-  whatsapp: "https://wa.me/26461236889",
-  email: "admin@tweyace.com",
-  website: "tweyace.com",
-  linkedin: "https://www.linkedin.com/company/tweya-consulting-engineers/",
-  facebook: "https://www.facebook.com/profile.php?id=100090059241783",
-} as const;
-
-export const announcement =
-  "Our office is closed from 10 December 2026 and re-opens on 4 January 2027. Wishing you a blessed festive season.";
-
 export const siteSettings = {
   demoMode: true,
   showTestimonials: false,
   showClientPartnerLogos: false,
+  company: {
+    name: "Tweya Consulting Engineers",
+    url: "https://tweyace.com",
+    founded: 2015,
+    areaServed: "Namibia",
+    address: {
+      streetAddress: "Erf 4425, Diaz Street, Suiderhof",
+      addressLocality: "Windhoek",
+      postalCode: "9000",
+      addressCountry: "Namibia",
+    },
+    phone: "+264 61 236 889",
+    email: "admin@tweyace.com",
+    linkedin: "https://www.linkedin.com/company/tweya-consulting-engineers/",
+    facebook: "https://www.facebook.com/profile.php?id=100090059241783",
+    whatsapp: "https://wa.me/26461236889",
+  },
 };
+
+export function companyContact(company: typeof siteSettings.company) {
+  return {
+    address: [
+      company.address.streetAddress,
+      company.address.addressLocality,
+      company.address.postalCode,
+      company.address.addressCountry,
+    ].join(", "),
+    phone: company.phone,
+    phoneHref: `tel:${company.phone.replace(/[^+\d]/g, "")}`,
+    email: company.email,
+    website: new URL(company.url).hostname,
+    linkedin: company.linkedin,
+    facebook: company.facebook,
+    whatsapp: company.whatsapp,
+  };
+}
+
+export const contact = companyContact(siteSettings.company);
+
+export const announcement =
+  "Our office is closed from 10 December 2026 and re-opens on 4 January 2027. Wishing you a blessed festive season.";
 
 const unsplash = (id: string, width = 1800) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;

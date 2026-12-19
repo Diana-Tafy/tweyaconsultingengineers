@@ -235,6 +235,9 @@ export function FeaturedProjects() {
               <img
                 key={item.id}
                 src={item.image}
+                loading="lazy"
+                decoding="async"
+                fetchPriority={index === active ? "auto" : "low"}
                 alt={item.imageAlt}
                 className={cn(
                   "absolute inset-0 h-full w-full object-cover transition-opacity duration-500",

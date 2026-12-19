@@ -16,7 +16,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AnnouncementBar, Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { contact } from "@/data/site";
+import { contact, siteSettings } from "@/data/site";
+import { professionalService } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -79,25 +80,17 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Tweya Consulting Engineers | Windhoek, Namibia" },
-      {
-        name: "description",
-        content:
-          "Civil, electrical, structural, transport and mechanical engineering consultancy in Windhoek, Namibia.",
-      },
       { name: "author", content: "Tweya Consulting Engineers" },
-      { property: "og:title", content: "Tweya Consulting Engineers" },
-      {
-        property: "og:description",
-        content: "Innovative design and precision engineering for Namibia’s future.",
-      },
+      { property: "og:site_name", content: siteSettings.company.name },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(professionalService()) }],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },

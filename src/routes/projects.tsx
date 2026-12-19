@@ -4,16 +4,16 @@ import { PageBanner } from "@/components/PageBanner";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { images } from "@/data/site";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/projects")({
+  staticData: { sitemap: true },
   head: () =>
     seo({
+      path: "/projects",
       title: "Projects | Tweya Consulting Engineers",
       description:
         "Explore a filterable demo gallery of civil, electrical, structural, transport and mechanical engineering case studies.",
-      image: images.structural,
     }),
   component: ProjectsPage,
 });

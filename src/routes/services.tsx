@@ -10,12 +10,13 @@ import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/services")({
+  staticData: { sitemap: true },
   head: () =>
     seo({
+      path: "/services",
       title: "Engineering Services | Tweya Consulting Engineers",
       description:
         "Explore Tweya’s civil, electrical, structural, transport and mechanical engineering capabilities, from concept design to construction support.",
-      image: images.civil,
     }),
   component: ServicesPage,
 });

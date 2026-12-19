@@ -15,12 +15,13 @@ import {
 } from "@/components/home/HomeSections";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () =>
     seo({
+      path: "/",
       title: "Tweya Consulting Engineers | Engineering Namibia’s Future",
       description:
         "Your trusted Windhoek partner for civil, electrical, structural, transport and mechanical engineering design and project support.",
-      image: images.hero,
     }),
   component: HomePage,
 });
@@ -34,6 +35,8 @@ function HomePage() {
           alt="Engineers wearing hard hats on a construction site"
           className="absolute inset-0 h-full w-full object-cover object-center"
           fetchPriority="high"
+          width={2560}
+          height={1440}
         />
         <div className="banner-photo-overlay absolute inset-0" aria-hidden="true" />
         <div className="blueprint-grid banner-photo-grid absolute inset-0" aria-hidden="true" />
