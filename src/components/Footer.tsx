@@ -32,7 +32,7 @@ export function Footer() {
     <footer className="bg-navy text-on-dark">
       <div className="container-wide grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.75fr_0.9fr_1.3fr] lg:gap-10 lg:py-20">
         <div>
-          <Logo className="inline-block" loading="lazy" />
+          <Logo className="inline-flex" imageClassName="h-14" loading="lazy" />
           <p className="mt-6 max-w-xs text-sm leading-7 text-on-dark-muted">
             Your trusted partner in innovative design and precision engineering, proudly based in
             Windhoek, Namibia.

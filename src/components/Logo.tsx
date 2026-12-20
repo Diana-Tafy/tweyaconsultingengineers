@@ -1,27 +1,31 @@
 import { Link } from "@tanstack/react-router";
-import logo from "@/assets/tweya-logo.png.asset.json";
+import logo from "@/assets/tweya-logo-for-dark-backgrounds.png.asset.json";
 import { cn } from "@/lib/utils";
 
 export function Logo({
   className,
+  imageClassName = "h-10 lg:h-[50px]",
   loading = "eager",
 }: {
   className?: string;
+  imageClassName?: string;
   loading?: "eager" | "lazy";
 }) {
   return (
-    <Link to="/" aria-label="Tweya Consulting Engineers home" className={cn("shrink-0", className)}>
-      <span className="block rounded-lg bg-background px-3 py-2 shadow-sm">
-        <img
-          src={logo.url}
-          alt="Tweya Consulting Engineers"
-          width={172}
-          height={115}
-          loading={loading}
-          decoding="async"
-          className="h-12 w-28 object-contain sm:h-14 sm:w-32"
-        />
-      </span>
+    <Link
+      to="/"
+      aria-label="Tweya Consulting Engineers home"
+      className={cn("inline-flex shrink-0 items-center", className)}
+    >
+      <img
+        src={logo.url}
+        alt="Tweya Consulting Engineers"
+        width={1518}
+        height={987}
+        loading={loading}
+        decoding="async"
+        className={cn("block w-auto", imageClassName)}
+      />
     </Link>
   );
 }

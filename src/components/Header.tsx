@@ -4,7 +4,6 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { announcement } from "@/data/site";
-import { cn } from "@/lib/utils";
 
 const navigation = [
   { label: "Home", to: "/" },
