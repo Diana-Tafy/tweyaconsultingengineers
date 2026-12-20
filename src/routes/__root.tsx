@@ -81,7 +81,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   staticData: { sitemap: false },
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -89,8 +89,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: siteSettings.company.name },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...(matches.length === 1
+        ? [
+            { title: "Page not found | Tweya Consulting Engineers" },
+            {
+              name: "description",
+              content:
+                "This page could not be found. Return to Tweya Consulting Engineers’ homepage.",
+            },
+            { name: "robots", content: "noindex, follow" },
+          ]
+        : []),
     ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(professionalService()) }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(professionalService()).replace(/</g, "\\u003c"),
+      },
+    ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },

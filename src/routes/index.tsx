@@ -1,3 +1,4 @@
+import { responsiveImageSources } from "@/lib/images";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -35,6 +36,8 @@ function HomePage() {
           alt="Engineers wearing hard hats on a construction site"
           className="absolute inset-0 h-full w-full object-cover object-center"
           fetchPriority="high"
+          srcSet={responsiveImageSources(images.hero)}
+          sizes="100vw"
           width={2560}
           height={1440}
         />

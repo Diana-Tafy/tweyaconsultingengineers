@@ -20,8 +20,8 @@
 - [x] Match About–Careers banner heights to Contact while keeping each page’s original photo.
 - [x] Check matching heights on desktop, tablet and mobile, then save the update.
 
-- [ ] Centralise company settings for Contact, footer and ProfessionalService JSON-LD; keep admin editing for later.
-- [ ] Add unique page SEO, logo share images and tweyace.com canonical URLs.
-- [ ] Install router-derived sitemap and update robots.txt.
-- [ ] Check image alt text, mobile image loading, text contrast and the existing 404.
-- [ ] Verify metadata, sitemap, shared details and tests; document client content still needed.
+- [x] Centralise company settings for Contact, footer and ProfessionalService JSON-LD; keep admin editing for later.
+- [x] Add unique page SEO, logo share images and tweyace.com canonical URLs.
+- [x] Install router-derived sitemap and update robots.txt.
+- [x] Check image alt text, mobile image loading, text contrast and the existing 404.
+- [x] Verify metadata, sitemap, shared details and tests; document client content still needed.

@@ -5,7 +5,7 @@ import { DemoBadge } from "@/components/DemoBadge";
 import { PageBanner } from "@/components/PageBanner";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { vacancies } from "@/data/site";
+import { images, vacancies } from "@/data/site";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/careers")({

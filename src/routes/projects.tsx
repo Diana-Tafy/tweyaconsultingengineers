@@ -4,6 +4,7 @@ import { PageBanner } from "@/components/PageBanner";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
+import { images } from "@/data/site";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/projects")({
