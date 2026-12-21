@@ -37,26 +37,12 @@ export function AnnouncementBar() {
 
 export function Header() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const solid = scrolled || pathname !== "/" || open;
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header
-      className={cn(
-        "theme-dark sticky top-0 z-40 -mb-24 h-24 transition-all duration-300",
-        solid ? "bg-navy shadow-card" : "bg-transparent",
-      )}
-    >
+    <header className="theme-dark sticky top-0 z-40 -mb-24 h-24 border-b border-accent/20 bg-navy lg:-mb-[72px] lg:h-[72px]">
       <div className="container-wide flex h-full items-center justify-between gap-5">
         <Logo />
         <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex xl:gap-8">
@@ -66,9 +52,9 @@ export function Header() {
               to={item.to}
               activeOptions={{ exact: item.to === "/" }}
               activeProps={{
-                className: "text-accent underline decoration-accent underline-offset-8",
+                className: "text-on-dark underline decoration-accent underline-offset-8",
               }}
-              inactiveProps={{ className: "text-on-dark-muted hover:text-on-dark" }}
+              inactiveProps={{ className: "text-on-dark" }}
               className="text-[13px] font-semibold transition-colors"
             >
               {item.label}
@@ -106,7 +92,7 @@ export function Header() {
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
                 activeProps={{
-                  className: "text-accent underline decoration-accent underline-offset-8",
+                  className: "text-on-dark underline decoration-accent underline-offset-8",
                 }}
                 inactiveProps={{ className: "text-on-dark" }}
                 className="border-b border-on-dark/10 py-3.5 text-sm font-semibold"

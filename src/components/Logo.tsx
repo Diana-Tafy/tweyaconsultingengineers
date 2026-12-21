@@ -24,7 +24,7 @@ export function Logo({
         height={987}
         loading={loading}
         decoding="async"
-        className={cn("block w-auto", imageClassName)}
+        className={cn("block w-auto bg-transparent", imageClassName)}
       />
     </Link>
   );

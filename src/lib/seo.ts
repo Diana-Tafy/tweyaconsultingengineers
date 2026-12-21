@@ -1,4 +1,4 @@
-import logoShare from "@/assets/tweya-logo-share.png.asset.json";
+import logoShare from "@/assets/tweya-logo-for-dark-backgrounds.png.asset.json";
 import { siteSettings } from "@/data/site";
 
 export const logoShareUrl = `https://tweyaconsultingengineers.lovable.app${logoShare.url}`;
@@ -35,8 +35,8 @@ export function seo({ title, description, path }: SeoInput) {
       { property: "og:site_name", content: siteSettings.company.name },
       { property: "og:url", content: url },
       { property: "og:image", content: logoShareUrl },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
+      { property: "og:image:width", content: "1518" },
+      { property: "og:image:height", content: "987" },
       { property: "og:image:type", content: "image/png" },
       { property: "og:image:alt", content: siteSettings.company.name + " logo" },
       { name: "twitter:card", content: "summary_large_image" },
