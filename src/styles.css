@@ -202,6 +202,47 @@
   opacity: 0.04;
 }
 
+/* About-only: preserve the whole team on narrow screens, without dimming them. */
+.about-team-banner {
+  height: calc(330px + 56.25vw + 96px);
+}
+
+.about-team-photo {
+  top: 330px;
+  height: 56.25vw;
+  object-position: right center;
+}
+
+.about-team-heading {
+  padding-top: 160px;
+}
+
+.about-team-shade {
+  background: none;
+}
+
+@media (min-width: 1024px) {
+  .about-team-banner {
+    height: max(540px, 42vw);
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 80px;
+  }
+
+  .about-team-photo {
+    top: 0;
+    height: 100%;
+  }
+
+  .about-team-heading {
+    padding-top: 0;
+  }
+
+  .about-team-shade {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--navy) 35%, transparent), transparent 52%);
+  }
+}
+
 /* Keep the contact photograph clear, shading only the desktop heading area. */
 .contact-banner-shade {
   background: radial-gradient(

@@ -8,6 +8,7 @@ import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { images, leadershipProfile } from "@/data/site";
 import { seo } from "@/lib/seo";
+import aboutEngineers from "@/assets/tweya-about-engineers.png.asset.json";
 
 export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
@@ -50,8 +51,9 @@ function AboutPage() {
       <PageBanner
         title="About Tweya"
         eyebrow="Who we are"
-        image={images.about}
-        imageAlt="Engineer reviewing technical systems"
+        image={aboutEngineers.url}
+        imageAlt="Four engineers wearing hard hats and reflective vests reviewing blueprints on a construction site"
+        teamPhoto
       />
       <section className="section-space">
         <div className="container-wide grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
