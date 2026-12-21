@@ -5,8 +5,9 @@ import { DemoBadge } from "@/components/DemoBadge";
 import { PageBanner } from "@/components/PageBanner";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { images, vacancies } from "@/data/site";
+import { vacancies } from "@/data/site";
 import { seo } from "@/lib/seo";
+import careersTeam from "@/assets/tweya-careers-team.png.asset.json";
 
 export const Route = createFileRoute("/careers")({
   staticData: { sitemap: true },
@@ -44,8 +45,9 @@ function CareersPage() {
       <PageBanner
         title="Careers at Tweya"
         eyebrow="Grow with us"
-        image={images.hero}
-        imageAlt="Engineering professionals on a construction site"
+        image={careersTeam.url}
+        imageAlt="Engineering team reviewing architectural models and blueprints in an office"
+        teamPhoto
       />
       <section className="section-space">
         <div className="container-wide">
