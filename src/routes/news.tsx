@@ -4,8 +4,8 @@ import { NewsGrid } from "@/components/NewsGrid";
 import { PageBanner } from "@/components/PageBanner";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { images } from "@/data/site";
 import { seo } from "@/lib/seo";
+import newsBriefing from "@/assets/tweya-news-briefing.png.asset.json";
 
 export const Route = createFileRoute("/news")({
   staticData: { sitemap: true },
@@ -25,8 +25,9 @@ function NewsPage() {
       <PageBanner
         title="News & updates"
         eyebrow="Ideas and company news"
-        image={images.blueprint}
-        imageAlt="Construction drawings and building work"
+        image={newsBriefing.url}
+        imageAlt="Engineering team presenting infrastructure plans in a briefing room"
+        teamPhoto
       />
       <section className="section-space">
         <div className="container-wide">
