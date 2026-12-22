@@ -1,10 +1,9 @@
-import { responsiveImageSources } from "@/lib/images";
+import homeHero from "@/assets/tweya-home-engineers-bridge.png.asset.json";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CtaBanner } from "@/components/CtaBanner";
 import { PartnershipSection } from "@/components/PartnershipSection";
-import { images } from "@/data/site";
 import { seo } from "@/lib/seo";
 import {
   FeaturedProjects,
@@ -32,14 +31,12 @@ function HomePage() {
     <>
       <section className="relative flex min-h-[780px] items-center overflow-hidden bg-navy pb-32 pt-40 sm:min-h-[820px] lg:min-h-[760px] lg:pb-36">
         <img
-          src={images.hero.replace(/([?&])w=\d+/, "$1w=2560").replace(/([?&])q=\d+/, "$1q=95")}
-          alt="Engineers wearing hard hats on a construction site"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          src={homeHero.url}
+          alt="Two engineers beside a bridge overlooking the Windhoek skyline"
+          className="absolute inset-0 h-full w-full object-cover object-right"
           fetchPriority="high"
-          srcSet={responsiveImageSources(images.hero)}
-          sizes="100vw"
-          width={2560}
-          height={1440}
+          width={1344}
+          height={756}
         />
         <div className="banner-photo-overlay absolute inset-0" aria-hidden="true" />
         <div className="blueprint-grid banner-photo-grid absolute inset-0" aria-hidden="true" />
