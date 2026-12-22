@@ -70,12 +70,6 @@ function HomePage() {
             </div>
           </div>
         </div>
-        <div className="absolute bottom-32 right-8 hidden border-l-2 border-accent pl-4 text-xs leading-6 text-on-dark-muted xl:block">
-          <p className="font-semibold uppercase tracking-[0.18em] text-on-dark">
-            Based in Windhoek
-          </p>
-          <p>22.5609° S · 17.0658° E</p>
-        </div>
       </section>
       <StatsBar />
       <ServicesOverview />
