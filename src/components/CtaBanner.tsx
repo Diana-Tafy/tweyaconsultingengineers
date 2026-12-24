@@ -29,7 +29,7 @@ export function CtaBanner({
               </div>
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
                 <Button asChild variant="accent" size="lg">
-                  <Link to="/contact">
+                  <Link to="/contact" search={{ enquiry: "quote" }}>
                     Request a quote <ArrowRight />
                   </Link>
                 </Button>

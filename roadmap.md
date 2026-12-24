@@ -25,3 +25,7 @@
 - [x] Install router-derived sitemap and update robots.txt.
 - [x] Check image alt text, mobile image loading, text contrast and the existing 404.
 - [x] Verify metadata, sitemap, shared details and tests; document client content still needed.
+
+- [ ] Add admin login and role-protected dashboard; disable public signup.
+- [ ] Store Contact and quote enquiries and show them privately.
+- [ ] Verify access rules and form submissions; document first-admin creation.

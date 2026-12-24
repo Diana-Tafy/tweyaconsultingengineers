@@ -35,7 +35,9 @@ use the editor.
 
 - Use TanStack Start file routes for each public page and keep the shared announcement, navigation, footer and floating contact action in `src/routes/__root.tsx` so every page stays consistent.
 - Keep replaceable demo content in `src/data/site.ts`; page components present that content rather than duplicating business data.
-- Demo enquiry, application and newsletter forms prepare an email to Tweya in the visitor's mail client; do not imply that a message was sent or stored without a connected backend.
+- Application and newsletter forms still prepare an email in the visitor’s mail client; contact and quote forms persist through a validated server function.
+- Keep private admin routes under the client-only `_authenticated` gate, with email login at `/admin/login`; enforce role checks in protected server functions and enquiry RLS, never client-editable metadata.
+- Store contact and quote enquiries together with a kind discriminator and page the private list newest-first; the existing Contact form handles both entry paths without duplicating public forms.
 
 - Keep brand colours and dark-surface colour overrides in `src/styles.css`, with semantic button tokens; this preserves exact palette values and readable contrast across every page.
 - Keep DAT Joint Venture partnership content in `src/data/site.ts` and render it through `src/components/PartnershipSection.tsx` so the Home and About versions stay consistent.

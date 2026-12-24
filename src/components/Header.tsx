@@ -63,7 +63,7 @@ export function Header() {
         </nav>
         <div className="hidden lg:block">
           <Button asChild variant="accent" size="lg">
-            <Link to="/contact">
+            <Link to="/contact" search={{ enquiry: "quote" }}>
               Request a quote <ArrowUpRight />
             </Link>
           </Button>
@@ -101,7 +101,7 @@ export function Header() {
               </Link>
             ))}
             <Button asChild variant="accent" size="lg" className="mt-5 w-full">
-              <Link to="/contact">Request a quote</Link>
+              <Link to="/contact" search={{ enquiry: "quote" }}>Request a quote</Link>
             </Button>
           </div>
         </nav>

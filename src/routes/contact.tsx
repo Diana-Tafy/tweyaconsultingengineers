@@ -9,6 +9,7 @@ import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
+  validateSearch: (s: Record<string, unknown>): { enquiry?: "quote" } => s["enquiry"] === "quote" ? { enquiry: "quote" } : {},
   head: () =>
     seo({
       path: "/contact",
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
+  const { enquiry } = Route.useSearch();
   const mapQuery = encodeURIComponent(contact.address);
   return (
     <>
@@ -141,7 +143,7 @@ function ContactPage() {
               </div>
             </Reveal>
             <Reveal delay={100}>
-              <EnquiryForm />
+              <EnquiryForm kind={enquiry === "quote" ? "quote" : "contact"} />
             </Reveal>
           </div>
         </div>

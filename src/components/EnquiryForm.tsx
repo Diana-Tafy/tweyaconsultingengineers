@@ -2,27 +2,27 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { services } from "@/data/site";
-import { openEmail } from "@/lib/email";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { submitEnquiry } from "@/lib/enquiries.functions";
 
-export function EnquiryForm({ compact = false }: { compact?: boolean }) {
+export function EnquiryForm({ compact = false, kind = "contact" }: { compact?: boolean; kind?: "contact" | "quote" }) {
   const [prepared, setPrepared] = useState(false);
-
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  const queryClient = useQueryClient();
+  const save = useServerFn(submitEnquiry);
+  const mutation = useMutation({ mutationFn: save, onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-enquiries"] }) });
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setPrepared(false);
     const data = new FormData(event.currentTarget);
-    openEmail("Project enquiry from the Tweya website", [
-      `Name: ${String(data.get("name") ?? "")}`,
-      `Email: ${String(data.get("email") ?? "")}`,
-      `Phone: ${String(data.get("phone") ?? "")}`,
-      `Service needed: ${String(data.get("service") ?? "")}`,
-      "",
-      String(data.get("message") ?? ""),
-    ]);
-    setPrepared(true);
+    try {
+      const result = await mutation.mutateAsync({ data: { kind, name: String(data.get("name") ?? ""), email: String(data.get("email") ?? ""), phone: String(data.get("phone") ?? ""), service: String(data.get("service") ?? ""), message: String(data.get("message") ?? ""), trap: String(data.get("website") ?? "") } });
+      setPrepared(result.ok);
+    } catch { /* The form displays a retry message below. */ }
   }
 
   return (
     <form onSubmit={submit} className="rounded-xl border bg-card p-6 shadow-card sm:p-8">
+      <input name="website" aria-hidden="true" tabIndex={-1} autoComplete="off" className="hidden" />
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="text-sm font-semibold">
           Name
@@ -82,20 +82,21 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
         </label>
       </div>
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <Button type="submit" variant="accent" size="lg">
-          Send enquiry <ArrowRight />
+        <Button type="submit" variant="accent" size="lg" disabled={mutation.isPending}>
+          {mutation.isPending ? "Sending…" : kind === "quote" ? "Send quote request" : "Send enquiry"} <ArrowRight />
         </Button>
         <p className="text-xs leading-5 text-muted-foreground">
-          This demo opens your email app with the enquiry pre-filled.
+          Your enquiry is securely sent to Tweya.
         </p>
       </div>
+      {(mutation.isError || (mutation.isSuccess && !mutation.data.ok)) && <p role="alert" className="mt-5 text-sm text-destructive">Your enquiry could not be saved. Please try again or contact Tweya directly.</p>}
       {prepared && (
         <p
           role="status"
           className="mt-5 flex items-start gap-2 rounded-lg bg-success-soft p-3 text-sm text-success"
         >
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-          Your enquiry is ready. Send the pre-filled message in your email app to reach Tweya.
+          Your enquiry has been received. Thank you for contacting Tweya.
         </p>
       )}
       {!compact && <span className="sr-only">Contact enquiry form</span>}
